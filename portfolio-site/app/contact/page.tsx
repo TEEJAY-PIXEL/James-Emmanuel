@@ -1,3 +1,4 @@
+import {pageMetadata} from "@/lib/entity-seo";
 import SiteHeader from "@/app/components/site-header";
 import SiteFooter from "@/app/components/site-footer";
 const contactMethods = [
@@ -48,3 +49,5 @@ export default function ContactPage() {
     </main>
   );
 }
+
+export const metadata=pageMetadata("/contact","Contact James Emmanuel","Contact James Emmanuel for Google Merchant Center, Google Ads and eCommerce support.");

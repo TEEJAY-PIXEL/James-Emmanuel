@@ -1,13 +1,9 @@
+import {pageMetadata} from "@/lib/entity-seo";
 import SiteHeader from "@/app/components/site-header";
 import SiteFooter from "@/app/components/site-footer";
-import type {Metadata} from "next";
 import pricing from "../../data/pricing.json";
 
-export const metadata:Metadata={
-  title:"GMC Suspension Fix Pricing & Google Services",
-  alternates: { canonical: "/pricing" },
-  description:"Explore transparent packages for Google Merchant Center, Google Business Profile, GA4, GTM and website design."
-};
+
 
 type PackageItem={name:string;price:string;audience:string;items:string[];turnaround:string;cta:string;href?:string;popular?:boolean};
 function packageInquiry(p:PackageItem){
@@ -36,3 +32,5 @@ export default function PricingPage(){
   <section className="pricing-comparison"><h2>GMC package comparison</h2><div className="table-scroll"><table><thead><tr><th>Included</th><th>{pricing.packages[0].name}</th><th>{pricing.packages[1].name}</th><th>{pricing.packages[2].name}</th></tr></thead><tbody>{pricing.comparison.map((r)=><tr key={r.feature}><th scope="row">{r.feature}</th><td>{r.audit}</td><td>{r.setup}</td><td>{r.monthly}</td></tr>)}</tbody></table></div><p>{pricing.note}</p><div className="pricing-links"><a href="/#faq">READ THE FAQ ↗</a><a href="/#free-audit">GET A FREE AUDIT ↗</a></div></section>
   <SiteFooter/></main>;
 }
+
+export const metadata=pageMetadata("/pricing","Google Services & Pricing | James Emmanuel","Explore Google Merchant Center, analytics and website service packages.");

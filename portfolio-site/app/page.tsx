@@ -1,14 +1,12 @@
 import SiteHeader from "@/app/components/site-header";
 import SiteFooter from "@/app/components/site-footer";
 import Image from "next/image";
-import type { Metadata } from "next";
+import {pageMetadata,pageSchema,description} from "@/lib/entity-seo";
+import EntityJsonLd from "./components/entity-jsonld";
+import about from "@/data/about.json";
 import { caseStudies } from "@/lib/case-studies";
 
-export const metadata: Metadata = {
-  title: "Fix Google Merchant Center Suspensions & Misrepresentation | James Emmanuel",
-  description: "GMC suspension and misrepresentation support for Shopify and e-commerce stores. Review product disapprovals, feeds and website compliance with James Emmanuel.",
-  alternates: { canonical: "/" },
-};
+export const metadata = pageMetadata("/", "James Emmanuel | Google Merchant Center & Google Ads Specialist", description);
 import { AboutSection, TestimonialsSection, ProcessSection, FAQSection, FreeAuditSection } from "./home-sections";
 
 const services = [
@@ -82,6 +80,7 @@ export default function Home() {
   return (
     <main className="site-shell" id="top">
       <SiteHeader />
+      <EntityJsonLd nodes={[pageSchema("/", "James Emmanuel | Google Merchant Center & Google Ads Specialist")]}/>
 
       <section className="intro-section">
         <p className="eyebrow">GOOGLE MERCHANT CENTER & E-COMMERCE SPECIALIST</p>
@@ -114,8 +113,8 @@ export default function Home() {
           <div className="portrait-frame">
             {/* Add your portrait at public/images/james-profile.webp */}
             <Image
-              src="https://hxppdwwsfukoavfcsdtu.supabase.co/storage/v1/object/public/IMAGES/james-profile-new.webp"
-              alt="James, website and digital operations specialist"
+              src={about.photo}
+              alt={about.photoAlt}
               className="portrait"
               width={220}
               height={260}
@@ -125,7 +124,7 @@ export default function Home() {
 
           <div className="profile-copy">
             <p className="profile-kicker">YOUR DIGITAL GROWTH PARTNER</p>
-            <h2>Hi, I&apos;m James.</h2>
+            <h2>Hi, I&apos;m James Emmanuel.</h2>
             <p className="profile-description">
               I help entrepreneurs and growing businesses create polished
               websites, keep their online operations moving and make better

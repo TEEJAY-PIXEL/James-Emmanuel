@@ -1,15 +1,12 @@
+import {pageMetadata} from "@/lib/entity-seo";
 import SiteHeader from "@/app/components/site-header";
 import SiteFooter from "@/app/components/site-footer";
-import type { Metadata } from "next";
 import PortfolioGallery, { type Business } from "./portfolio-gallery";
 import portfolio from "../../data/portfolio.json";
 import { caseStudies } from "../../lib/case-studies";
 import site from "../../data/site.json";
 
-export const metadata: Metadata = {
-  title: "Projects I've Delivered | James — Google Ecosystem Portfolio",
-  description: "Selected Google Merchant Center, Google Business Profile, GA4 and Google Ads projects delivered by James, with project evidence and documented outcomes.",
-};
+
 
 export default function PortfolioPage() {
   return <main className="site-shell portfolio-page">
@@ -21,3 +18,5 @@ export default function PortfolioPage() {
     <SiteFooter />
   </main>;
 }
+
+export const metadata=pageMetadata("/portfolio","James Emmanuel | Professional Portfolio","Explore documented Google Merchant Center, analytics and advertising projects by James Emmanuel.");

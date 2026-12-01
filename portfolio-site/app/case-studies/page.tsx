@@ -1,14 +1,11 @@
+import {pageMetadata} from "@/lib/entity-seo";
 import SiteHeader from "@/app/components/site-header";
 import SiteFooter from "@/app/components/site-footer";
 import Link from "next/link";
-import type { Metadata } from "next";
 import { caseStudies } from "@/lib/case-studies";
 import CaseStudyFilters from "./case-study-filters";
 
-export const metadata: Metadata = {
-  title: "Case Studies | James — Google Ecosystem & Digital Specialist",
-  description: "Anonymized project evidence across Google Merchant Center, Google Business Profile, GA4 and Google Ads.",
-};
+
 
 export default async function CaseStudiesPage({ searchParams }: { searchParams: Promise<{ service?: string }> }) {
   const { service } = await searchParams;
@@ -27,3 +24,5 @@ export default async function CaseStudiesPage({ searchParams }: { searchParams: 
     </main>
   );
 }
+
+export const metadata=pageMetadata("/case-studies","Case Studies | James Emmanuel","Anonymized Google ecosystem project evidence and documented outcomes by James Emmanuel.");
